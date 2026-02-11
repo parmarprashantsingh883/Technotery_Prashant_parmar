@@ -1,0 +1,97 @@
+/* ---------- Layout ---------- */
+.admin-wrapper {
+  display: flex;
+}
+
+.content-area {
+  flex: 1;
+  min-height: 100vh;
+  background: #f3f4f6;
+}
+
+/* Desktop sidebar spacing */
+@media (min-width: 769px) {
+  .content-area {
+    margin-left: 240px;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .content-area {
+    margin-left: 0;
+  }
+
+  .p-4 {
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-table td[data-label="Actions"] {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .product-table td[data-label="Actions"] .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  .product-view-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .product-img-box img {
+    max-height: 220px;
+  }
+
+  .product-price {
+    font-size: 22px;
+  }
+}
+@media (max-width: 768px) {
+
+  .form-card {
+    padding: 15px;
+  }
+
+  .form-card .row > div {
+    margin-bottom: 10px;
+  }
+
+  .form-card button {
+    width: 100%;
+  }
+
+  .form-header {
+    padding: 15px;
+  }
+}
+@media (max-width: 768px) {
+  .products-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .products-header .btn {
+    width: 100%;
+  }
+}
+
+.navbar-admin {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+@media (max-width: 768px) {
+  .navbar-admin button {
+    font-size: 14px;
+  }
+}
