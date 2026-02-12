@@ -72,7 +72,7 @@ function Dashboard() {
 
       {/* Quick actions */}
       <div className="mb-4">
-        <Link to="/products/add" className="btn btn-primary me-2">
+        <Link to="/products/add" className="btn btn-primary me-2   " id="dash-btn">
           Add Product
         </Link>
         <Link to="/products" className="btn btn-outline-primary">

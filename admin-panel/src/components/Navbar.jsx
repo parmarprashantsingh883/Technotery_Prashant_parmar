@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { AuthContext } from "../auth/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { FaBars } from "react-icons/fa";
+import { FaBars, FaSignOutAlt } from "react-icons/fa";
 
 function Navbar({ setOpen }) {
   const { logout } = useContext(AuthContext);
@@ -15,20 +15,26 @@ function Navbar({ setOpen }) {
   return (
     <div className="navbar-admin">
 
-      {/* Hamburger */}
-      <button
-        className="hamburger-btn"
-        onClick={() => setOpen(true)}
-      >
-        <FaBars />
-      </button>
+      {/* LEFT SIDE */}
+      <div className="nav-left">
+        <button
+          className="hamburger-btn"
+          onClick={() => setOpen(true)}
+        >
+          <FaBars />
+        </button>
+      </div>
 
-      <button
-        className="btn btn-danger btn-sm ms-auto"
-        onClick={handleLogout}
-      >
-        Logout
-      </button>
+      {/* RIGHT SIDE */}
+      <div className="nav-right">
+        <button
+          className="logout-btn"
+          onClick={handleLogout}
+        >
+          <FaSignOutAlt />
+          Logout
+        </button>
+      </div>
 
     </div>
   );

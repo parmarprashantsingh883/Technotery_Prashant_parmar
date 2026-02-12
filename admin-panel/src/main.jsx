@@ -7,6 +7,7 @@ import App from "./App";
 import { AuthProvider } from "./auth/AuthContext";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./styles/admin.css";
+import  "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <AuthProvider>

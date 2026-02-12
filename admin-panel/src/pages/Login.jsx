@@ -14,6 +14,8 @@ function Login() {
 
   const submit = async (e) => {
     e.preventDefault();
+    username.trim();
+    
     await login(username, password);
     navigate("/dashboard");
   };

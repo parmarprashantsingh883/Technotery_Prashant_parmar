@@ -1,68 +1,238 @@
-/* :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
+/* ================================
+   GLOBAL IMPROVEMENTS
+================================ */
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  background: #f3f4f8;
+  font-family: system-ui, -apple-system, sans-serif;
+ 
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* Page titles */
+h3 {
+  font-weight: 700;
+  margin-bottom: 16px;
 }
 
-button {
+/* ================================
+   SIDEBAR IMPROVEMENT
+================================ */
+.sidebar {
+  background: linear-gradient(180deg, crimson, #8b0000);
+  box-shadow: 3px 0 15px rgba(0,0,0,0.15);
+}
+
+.sidebar-logo {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.sidebar-link {
+  color: rgba(255,255,255,0.75);
   border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  margin: 4px 10px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.sidebar-link:hover {
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+.sidebar-link.active {
+  background: rgba(255,255,255,0.2);
+  border-left: none;
+}
+
+/* ================================
+   NAVBAR CLEAN LOOK
+================================ */
+.navbar-admin {
+  background: white;
+  padding: 12px 18px;
+  border-bottom: 1px solid #eee;
+}
+
+/* ================================
+   PRODUCT CARDS (Mobile View)
+================================ */
+@media (max-width: 768px) {
+
+  .product-table tr {
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    transition: 0.2s;
   }
-  a:hover {
-    color: #747bff;
+
+  .product-table tr:hover {
+    transform: translateY(-3px);
   }
-  button {
-    background-color: #f9f9f9;
+
+  .product-table td {
+    padding: 6px 0;
   }
-} */
+}
+
+/* ================================
+   BUTTON IMPROVEMENT
+================================ */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: none;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: none;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #facc15, #eab308);
+  border: none;
+}
+
+/* ================================
+   DASHBOARD POLISH
+================================ */
+.dash-card {
+  border-radius: 16px;
+}
+
+.dashboard-panel {
+  border-radius: 16px;
+}
+
+/* ================================
+   SMOOTH PAGE ANIMATION
+================================ */
+.page-enter {
+  animation: fadeUp 0.35s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== MOBILE PRODUCT CARD FIX ===== */
+@media (max-width: 768px) {
+
+  .product-table thead {
+    display: none;
+  }
+
+  .product-table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Card */
+  .product-table tr {
+    background: white;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+
+  /* Remove labels */
+  .product-table td::before {
+    display: none;
+  }
+
+  /* Image */
+  /* Bigger product image */
+.product-table td:first-child img {
+  max-height: 140px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+
+  /* Title */
+  .product-table td:nth-child(2) {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  /* Price + Stock row */
+  .product-table td:nth-child(3),
+  .product-table td:nth-child(4) {
+    display: inline-block;
+    width: 48%;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* Actions row */
+  .product-table td:last-child {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .product-table td:last-child .btn {
+    flex: 1;
+  }
+}
+
+/* ===== TABLET VIEW FIX ===== */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  /* Reduce table font slightly */
+  .product-table {
+    font-size: 14px;
+  }
+
+  /* Bigger image */
+  .product-table img {
+    max-height: 90px;
+    object-fit: cover;
+  }
+
+  /* Title width fix */
+  .product-table td:nth-child(2) {
+    max-width: 220px;
+  }
+
+  /* Stack action buttons neatly */
+  .product-table td:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .product-table td:last-child .btn {
+    width: 80px;
+  }
+
+  /* Better spacing */
+  .product-table td {
+    padding: 10px 8px;
+  }
+}
+
+/* paginatiosn */
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
